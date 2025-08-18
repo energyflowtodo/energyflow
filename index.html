@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EnergyFlow - Mindful Productivity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // The 'class' strategy is used by our multi-theme setup
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif', '"Apple Color Emoji"', '"Segoe UI Emoji"', '"Segoe UI Symbol"', '"Noto Color Emoji"'],
+            },
+            colors: {
+              border: 'hsl(var(--border))',
+              input: 'hsl(var(--input))',
+              ring: 'hsl(var(--ring))',
+              background: 'hsl(var(--background-end))',
+              foreground: 'hsl(var(--foreground))',
+              primary: {
+                DEFAULT: 'hsl(var(--primary))',
+                foreground: 'hsl(var(--primary-foreground))',
+              },
+              secondary: {
+                DEFAULT: 'hsl(var(--secondary))',
+                foreground: 'hsl(var(--primary-foreground))',
+              },
+              card: 'hsl(var(--card))',
+              'card-foreground': 'hsl(var(--card-foreground))',
+              muted: 'hsl(var(--muted))',
+              'muted-foreground': 'hsl(var(--muted-foreground))',
+              'deep-focus': '#3b82f6',
+              'creative': '#8b5cf6',
+              'shallow': '#f97316',
+              'recovery': '#22c55e',
+            },
+            boxShadow: {
+              sm: '0 2px 4px hsl(var(--shadow-color) / 0.04), 0 1px 2px hsl(var(--shadow-color) / 0.06)',
+              DEFAULT: '0 4px 12px hsl(var(--shadow-color) / 0.08), 0 2px 8px hsl(var(--shadow-color) / 0.1), 0 0 40px -15px hsl(var(--primary) / 0.1)',
+              md: '0 6px 18px hsl(var(--shadow-color) / 0.09), 0 4px 8px hsl(var(--shadow-color) / 0.1), 0 0 50px -15px hsl(var(--primary) / 0.15)',
+              lg: '0 10px 28px hsl(var(--shadow-color) / 0.1), 0 8px 10px hsl(var(--shadow-color) / 0.1), 0 0 60px -15px hsl(var(--primary) / 0.2)',
+            },
+            borderRadius: {
+              lg: '0.75rem',
+              md: 'calc(0.75rem - 2px)',
+              sm: 'calc(0.75rem - 4px)',
+              xl: '1rem',
+              '2xl': '1.5rem',
+            },
+            keyframes: {
+              'background-pan': {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              },
+              'slide-in-bottom': {
+                from: { opacity: '0', transform: 'translateY(1rem) scale(0.99)' },
+                to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+              },
+              'pulse-glow': {
+                '0%, 100%': { opacity: 1, boxShadow: '0 0 0 0 hsl(var(--primary) / 0.4)' },
+                '50%': { opacity: 1, boxShadow: '0 0 0 6px hsl(var(--primary) / 0)' },
+              },
+              'slide-in-right': {
+                from: { transform: 'translateX(100%)' },
+                to: { transform: 'translateX(0)' },
+              },
+              'fade-in': {
+                from: { opacity: 0 },
+                to: { opacity: 1 },
+              },
+              'modal-in': {
+                from: { opacity: '0', transform: 'translateY(-20px) scale(0.95)' },
+                to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+              },
+              'animate-number-in': {
+                from: { opacity: '0', transform: 'translateY(10px)' },
+                to: { opacity: '1', transform: 'translateY(0)' },
+              },
+              'animate-svg-swoop-in': {
+                from: { opacity: '0', transform: 'scale(0.8) rotate(-15deg)' },
+                to: { opacity: '1', transform: 'scale(1) rotate(0deg)' },
+              },
+              'checkmark-path': {
+                '0%': { 'stroke-dashoffset': 25 },
+                '100%': { 'stroke-dashoffset': 0 },
+              },
+              'steam': {
+                '0%': { transform: 'translateY(0) scaleX(1)', opacity: 0 },
+                '15%': { opacity: 1 },
+                '50%': { transform: 'translateY(-10px) scaleX(1.1)' },
+                '95%': { opacity: 0 },
+                '100%': { transform: 'translateY(-20px) scaleX(1.2)', opacity: 0 },
+              },
+              'skeleton-pulse': {
+                '50%': { opacity: .5 },
+              },
+              'pulse-subtle': {
+                '0%, 100%': { transform: 'scale(1)', opacity: 1 },
+                '50%': { transform: 'scale(1.05)', opacity: 0.9 },
+              },
+              'donut-slice-in': {
+                from: { transform: 'scale(0)' },
+                to: { transform: 'scale(1)' },
+              },
+              'flame-flicker': {
+                  '0%, 100%': { transform: 'scale(1) rotate(-2deg)', opacity: 0.9 },
+                  '50%': { transform: 'scale(1.05) rotate(2deg)', opacity: 1 },
+              },
+              'grow-up': {
+                  from: { transform: 'scaleY(0)' },
+                  to: { transform: 'scaleY(1)' }
+              },
+              'fill-in': {
+                  from: { width: '0%' },
+                  to: { width: 'var(--progress-width)' }
+              },
+              'fade-in-up': {
+                  'from': { opacity: '0', transform: 'translateY(20px)' },
+                  'to': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'float': {
+                  '0%, 100%': { transform: 'translateY(0px)' },
+                  '50%': { transform: 'translateY(-15px)' },
+              }
+            },
+             animation: {
+              'background-pan': 'background-pan 25s ease-in-out infinite',
+              'slide-in-bottom': 'slide-in-bottom 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'pulse-glow': 'pulse-glow 2s infinite',
+              'slide-in-right': 'slide-in-right 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+              'fade-in': 'fade-in 0.3s ease-out forwards',
+              'modal-in': 'modal-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'skeleton-pulse': 'skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'pulse-subtle': 'pulse-subtle 2.5s ease-in-out infinite',
+              'flame-flicker': 'flame-flicker 3s ease-in-out infinite',
+              'grow-up': 'grow-up 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+              'fill-in': 'fill-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'fade-in-up': 'fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'float': 'float 4s ease-in-out infinite',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      :root, .light {
+        --background-start: 240 10% 97%;
+        --background-end: 240 10% 99%;
+        --foreground: 222.2 84% 4.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 222.2 84% 4.9%;
+        --primary: 222.2 47.4% 11.2%;
+        --primary-foreground: 210 40% 98%;
+        --secondary: 210 40% 96.1%;
+        --secondary-foreground: 222.2 47.4% 11.2%;
+        --muted: 220 15% 96%;
+        --muted-foreground: 215.4 16.3% 46.9%;
+        --border: 214.3 31.8% 91.4%;
+        --input: 214.3 31.8% 91.4%;
+        --ring: 222.2 84% 4.9%;
+        --shadow-color: 220 30% 25%;
+        color-scheme: light;
+      }
+      .dark {
+        --background-start: 222.2 80% 5.5%;
+        --background-end: 222.2 84% 4.9%;
+        --foreground: 210 40% 98%;
+        --card: 217.2 32.6% 12.5%;
+        --card-foreground: 210 40% 98%;
+        --primary: 210 40% 98%;
+        --primary-foreground: 222.2 47.4% 11.2%;
+        --secondary: 217.2 32.6% 17.5%;
+        --secondary-foreground: 210 40% 98%;
+        --muted: 220 15% 15%;
+        --muted-foreground: 215 20.2% 65.1%;
+        --border: 217.2 32.6% 25.5%;
+        --input: 217.2 32.6% 25.5%;
+        --ring: 212.7 26.8% 83.9%;
+        --shadow-color: 220 15% 0%;
+        color-scheme: dark;
+      }
+      .dusk {
+        --background-start: 259 35% 10%;
+        --background-end: 259 35% 12%;
+        --foreground: 259 10% 85%;
+        --card: 259 35% 16%;
+        --card-foreground: 259 10% 85%;
+        --primary: 34 91% 68%;
+        --primary-foreground: 259 35% 12%;
+        --secondary: 259 35% 22%;
+        --secondary-foreground: 34 91% 68%;
+        --muted: 259 35% 20%;
+        --muted-foreground: 259 10% 60%;
+        --border: 259 35% 24%;
+        --input: 259 35% 24%;
+        --ring: 34 91% 68%;
+        --shadow-color: 259 35% 2%;
+        color-scheme: dark;
+      }
+      .forest {
+        --background-start: 120 25% 8%;
+        --background-end: 120 20% 10%;
+        --foreground: 90 30% 88%;
+        --card: 110 20% 15%;
+        --card-foreground: 90 30% 88%;
+        --primary: 90 60% 70%;
+        --primary-foreground: 120 20% 10%;
+        --secondary: 100 20% 20%;
+        --secondary-foreground: 90 60% 70%;
+        --muted: 100 20% 18%;
+        --muted-foreground: 90 30% 65%;
+        --border: 100 20% 22%;
+        --input: 100 20% 22%;
+        --ring: 90 60% 70%;
+        --shadow-color: 120 20% 2%;
+        color-scheme: dark;
+      }
+      .ocean {
+        --background-start: 215 40% 10%;
+        --background-end: 220 40% 12%;
+        --foreground: 210 30% 90%;
+        --card: 215 35% 18%;
+        --card-foreground: 210 30% 90%;
+        --primary: 190 80% 70%;
+        --primary-foreground: 215 40% 10%;
+        --secondary: 210 30% 25%;
+        --secondary-foreground: 190 80% 70%;
+        --muted: 210 30% 22%;
+        --muted-foreground: 210 30% 65%;
+        --border: 210 30% 28%;
+        --input: 210 30% 28%;
+        --ring: 190 80% 70%;
+        --shadow-color: 220 40% 2%;
+        color-scheme: dark;
+      }
+
+      body {
+        @apply font-sans text-foreground;
+        background-color: hsl(var(--background-end));
+        background-image: linear-gradient(135deg, hsl(var(--background-start)) 0%, hsl(var(--background-end)) 100%);
+        background-size: 400% 400%;
+        animation: background-pan 25s ease-in-out infinite;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      ::selection {
+        background-color: hsl(var(--primary) / 0.3);
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background-color: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: hsl(var(--border) / 0.7);
+        border-radius: 9999px;
+        border: 2px solid hsl(var(--background-end));
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: hsl(var(--border));
+      }
+      
+      .task-item-selected > .task-item-body {
+         @apply bg-primary/10 ring-2 ring-primary/40;
+      }
+      .task-item-dragging, .subtask-item-dragging, .project-header-dragging, .task-card-dragging {
+        opacity: 0.5;
+        transform: rotate(1deg);
+      }
+      .task-item-keyboard-focused > .task-item-body {
+        @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
+      }
+      .project-drop-indicator::before,
+      .task-item-drop-indicator::before {
+        content: '';
+        position: absolute;
+        top: -4px;
+        left: 1rem;
+        right: 1rem;
+        height: 4px;
+        background-color: hsl(var(--primary));
+        box-shadow: 0 0 12px hsl(var(--primary) / 0.8);
+        border-radius: 9999px;
+        z-index: 10;
+        animation: pulse-subtle 1.5s infinite;
+      }
+       .project-drop-indicator::before {
+        top: -6px;
+        left: 0;
+        right: 0;
+       }
+       .project-task-drop-indicator {
+         @apply bg-primary/10 ring-2 ring-primary/50;
+       }
+      .subtask-item-drop-indicator::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: 1rem;
+        right: 1rem;
+        height: 2px;
+        background-color: hsl(var(--primary));
+        border-radius: 9999px;
+      }
+      .collapsible {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s ease-out;
+      }
+      .collapsible.open {
+        grid-template-rows: 1fr;
+      }
+      .inner-collapsible {
+        overflow: hidden;
+      }
+      .task-timer-progress {
+        transition: width 1s linear;
+      }
+      .rich-text-editor-content:focus {
+        outline: none;
+      }
+      .rich-text-editor-content ul {
+        @apply list-disc pl-5;
+      }
+       .rich-text-editor-content b, .rich-text-editor-content strong {
+        @apply font-bold;
+      }
+       .rich-text-editor-content i, .rich-text-editor-content em {
+        @apply italic;
+      }
+      .rich-text-editor-content a {
+        @apply text-deep-focus hover:underline;
+      }
+      .tooltip .tooltip-content {
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(5px) scale(0.95);
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .tooltip:hover .tooltip-content {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      
+      .due-date-overdue {
+        @apply text-red-500 font-semibold;
+      }
+      
+      /* Custom Dropdown / Context Menu */
+      .custom-dropdown .dropdown-menu, .recurrence-picker {
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.2s ease-out;
+      }
+      .custom-dropdown.open .dropdown-menu, .recurrence-picker.open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .custom-dropdown:hover .dropdown-menu:not(.context-menu),
+      .custom-dropdown .dropdown-menu:not(.context-menu):hover {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      /* Hide date picker icon */
+      input[type="date"]::-webkit-calendar-picker-indicator,
+      input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+        display: none;
+        -webkit-appearance: none;
+      }
+      
+      /* Tabs Trigger Underline */
+      .tabs-list {
+        position: relative;
+      }
+      .tabs-list .tabs-trigger[data-state="active"] ~ .active-tab-indicator {
+        left: var(--tabs-trigger-left);
+        width: var(--tabs-trigger-width);
+        box-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+      }
+
+      /* Task Completion Animation */
+      .task-item-container {
+        transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out, margin-top 0.5s ease-in-out;
+        will-change: max-height, opacity, margin-top;
+        overflow: hidden;
+      }
+      .task-item-container.completed {
+        max-height: 0px !important;
+        opacity: 0;
+        margin-top: -12px !important; /* Adjust based on space-y value */
+        pointer-events: none;
+      }
+      
+      /* Command Menu */
+      .command-menu-item[data-selected="true"] {
+        @apply bg-primary/10 text-primary;
+      }
+      
+      /* Date Picker */
+      .date-picker-day:disabled {
+        @apply text-muted-foreground/50 cursor-not-allowed;
+      }
+      .date-picker-day.selected {
+        @apply bg-primary text-primary-foreground;
+      }
+      .date-picker-day.today {
+        @apply border-primary;
+      }
+
+      /* Tag Input */
+      .tag-input-container {
+        @apply flex flex-wrap items-center gap-2 p-2 rounded-lg border border-border bg-background;
+      }
+      .tag-input-badge {
+        @apply flex items-center gap-1 bg-muted text-muted-foreground rounded px-2 py-0.5 text-sm;
+      }
+
+      /* New Animations */
+      .animate-number-flip {
+        display: inline-block;
+        animation: animate-number-in 0.3s ease-out;
+      }
+      .checkmark-path {
+        stroke-dasharray: 25;
+        stroke-dashoffset: 25;
+        animation: checkmark-path 0.4s 0.3s ease-out forwards;
+      }
+      .steam {
+        animation: steam 3s linear infinite;
+      }
+      
+      /* Board View */
+      .board-column.dragging-over {
+        @apply bg-primary/10;
+      }
+       .quick-add-form {
+        @apply p-1 space-y-2;
+      }
+      .quick-add-form textarea {
+        @apply w-full bg-card border border-border rounded-md p-2 text-sm resize-none placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring;
+      }
+      .quick-add-actions {
+        @apply flex items-center gap-2;
+      }
+      .quick-add-actions button, .quick-add-actions select {
+        @apply px-3 py-1.5 text-xs font-semibold rounded-md transition-colors;
+      }
+      .quick-add-actions button.bg-primary {
+        @apply hover:bg-primary/90;
+      }
+      .task-card-project-context {
+        @apply flex items-center gap-1.5 text-xs text-muted-foreground;
+      }
+
+      /* Active Filter Badge */
+      .active-filter-badge {
+        @apply inline-flex items-center gap-2 bg-blue-500/10 text-blue-800 dark:text-blue-300 text-sm ps-3 pe-2 py-1 rounded-full;
+      }
+      .active-filter-badge button {
+        @apply text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 rounded-full p-0.5;
+      }
+
+      /* Search Clear Button */
+       .search-clear-btn {
+        @apply absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1 rounded-full;
+      }
+
+      /* Dashboard Styles */
+      .dashboard-stat-card {
+        @apply bg-card p-4 rounded-xl shadow-sm flex items-center gap-4 transition-all duration-300 border border-transparent;
+      }
+      .dashboard-stat-card:hover {
+          @apply -translate-y-0.5 shadow-lg shadow-primary/10 bg-card/90 border-primary/20;
+      }
+      .dashboard-stat-card .icon-wrapper {
+          @apply flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center;
+      }
+      .dashboard-stat-card .stat-value {
+          @apply text-3xl font-bold text-foreground;
+          min-height: 2.25rem; /* prevent layout shift during number animation */
+      }
+      .dashboard-stat-card .stat-label {
+          @apply text-sm text-muted-foreground;
+      }
+      .stat-trend {
+          @apply flex items-center text-xs font-semibold mt-0.5;
+      }
+      .stat-trend.up { @apply text-green-500; }
+      .stat-trend.down { @apply text-red-500; }
+      .stat-trend.neutral { @apply text-muted-foreground; }
+
+      .focus-area-card {
+        background-image: radial-gradient(circle at 1% 1%, hsl(var(--primary) / 0.05) 0%, transparent 50%), radial-gradient(circle at 99% 99%, hsl(var(--primary) / 0.1) 0%, transparent 50%);
+        @apply border border-transparent transition-all duration-300;
+      }
+       .focus-area-card:hover {
+        @apply border-primary/10 shadow-lg shadow-primary/10;
+      }
+      
+      .focus-task {
+          @apply bg-primary/10 p-4 rounded-lg border-l-4 border-primary;
+      }
+      
+      .focus-task-checkbox {
+          @apply flex-shrink-0 w-7 h-7 mt-1 rounded-full border-2 border-muted-foreground/50 flex items-center justify-center transition-all duration-200 cursor-pointer hover:border-primary;
+      }
+      .focus-task-checkbox .checkmark {
+          @apply h-4 w-4 text-primary opacity-0 transition-opacity;
+      }
+      .focus-task-checkbox:hover .checkmark {
+          @apply opacity-50;
+      }
+      
+      .focus-area-all-clear {
+        background-image: radial-gradient(circle at 50% 50%, hsl(var(--primary)/0.1) 0%, transparent 70%);
+      }
+      .all-clear-icon-wrapper {
+        @apply w-16 h-16 rounded-full bg-card flex items-center justify-center shadow-lg;
+        animation: pulse-subtle 2.5s infinite;
+      }
+
+      .weekly-report-bar {
+        transform-origin: bottom;
+        transition: background-color 0.2s ease-in-out;
+      }
+
+      .upcoming-task-item {
+          @apply relative transition-colors duration-200 rounded-lg p-2 -ml-2;
+      }
+      .upcoming-task-item:hover {
+          @apply bg-muted;
+      }
+      .upcoming-task-item::before {
+          content: '';
+          position: absolute;
+          left: -2px;
+          top: 50%;
+          transform: translateY(-50%) scaleY(0);
+          transform-origin: center;
+          width: 3px;
+          height: 60%;
+          background-color: hsl(var(--primary));
+          border-radius: 99px;
+          transition: transform 0.2s ease-out;
+      }
+      .upcoming-task-item:hover::before {
+          transform: translateY(-50%) scaleY(1);
+      }
+
+      /* Donut Chart Animation */
+      .donut-chart-slice {
+        animation: donut-slice-in 0.5s ease-out forwards;
+        transform-origin: center;
+      }
+      .donut-chart-text {
+        opacity: 0;
+        animation: fade-in 0.5s 0.3s ease-out forwards;
+      }
+      .donut-chart-label {
+          opacity: 0;
+          animation: fade-in 0.5s 0.4s ease-out forwards;
+      }
+
+      /* Streak Calendar */
+      .streak-calendar {
+        @apply grid grid-cols-7 gap-1;
+      }
+      .streak-calendar .day {
+        @apply w-full aspect-square rounded-lg flex items-center justify-center text-xs font-medium transition-colors;
+      }
+      .streak-calendar .day.base {
+        @apply bg-muted/50 text-foreground/60;
+      }
+      .streak-calendar .day.completed {
+        @apply bg-orange-400 text-white font-bold;
+      }
+      .streak-calendar .day.frozen {
+        @apply bg-sky-400 text-white;
+      }
+      .streak-calendar .day.today {
+        @apply ring-2 ring-primary ring-offset-2 ring-offset-card;
+      }
+      
+      /* Weekly Report Chart Tooltip */
+      .weekly-report-bar-group .bar-tooltip {
+          @apply invisible opacity-0 transition-opacity;
+      }
+      .weekly-report-bar-group:hover .bar-tooltip {
+          @apply visible opacity-100;
+      }
+      
+      .project-progress-item {
+        @apply p-2 -m-2 rounded-lg transition-all duration-200;
+      }
+      .project-progress-item:hover {
+        @apply bg-muted/50 scale-[1.02];
+      }
+
+      .upcoming-tasks-header {
+        @apply text-xs font-bold uppercase text-muted-foreground tracking-wider px-2 pt-2 pb-1;
+      }
+
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "canvas-confetti": "https://esm.sh/canvas-confetti@1.9.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
